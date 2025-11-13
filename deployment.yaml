@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hellodocker-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hellodocker
+  template:
+    metadata:
+      labels:
+        app: hellodocker
+    spec:
+      containers:
+        - name: hellodocker
+          image: hellodocker:0.1
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
