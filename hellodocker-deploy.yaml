@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hellodocker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hellodocker
+  template:
+    metadata:
+      labels:
+        app: hellodocker
+    spec:
+      containers:
+        - name: hellodocker
+          image: jclairelee2/hellodocker:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: NAME
+              value: "Claire from minikube"
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 5
+            periodSeconds: 5
+            timeoutSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 80
+            initialDelaySeconds: 10
+            periodSeconds: 10
+            timeoutSeconds: 10
+          resources:
+            limits:
+              memory: 512Mi
+              cpu: "1"
+            requests:
+              memory: 256Mi
+              cpu: "0.2"
